@@ -1,0 +1,56 @@
+# Instalar (lo fácil)
+
+- **Windows:** descarga **[`Instalar-Trapicheo.bat`](https://github.com/rcalvor05/trapicheo-modpack/raw/main/Instalar-Trapicheo.bat)** (clic en el enlace), doble clic, y espera. Crea el perfil "Trapicheo" en el launcher oficial. No hace falta git ni Java ni bajar nada más.
+- **Linux:** descarga **[`trapicheo-instalador-linux.sh`](https://github.com/rcalvor05/trapicheo-modpack/raw/main/trapicheo-instalador-linux.sh)**, `chmod +x` y ejecútalo. Sirve para **Prism Launcher** y para el **launcher oficial de Minecraft**: si tienes los dos te pregunta; también `--prism` o `--oficial`.
+- Strike Arsenal (opcional, licencia propia): déjalo en Descargas o junto al instalador y se copia solo.
+- Para regenerar los instaladores tras cambiar los jars de `mods/`: `python3 tools/crear-instalador-windows.py` y `tools/crear-instalador-linux.sh`.
+
+# Trapicheo modpack
+
+Modpack de pruebas para jugar **Trapicheo** + **Trapicheo City** en Survival.
+Minecraft Java **26.3**, Fabric Loader 0.20.1, Java 25 (lo trae el launcher oficial).
+
+| Mod | Versión | De dónde |
+|---|---|---|
+| Trapicheo | 0.4.2 (build de pruebas) | este repo, `mods/` |
+| Trapicheo City | 0.1.0 (build de pruebas) | este repo, `mods/` |
+| Fabric API | 0.169.0+26.3 | Modrinth (lo baja el script) |
+| TerraBlender | 26.3.0.0.9 | Modrinth (lo baja el script) |
+| JEI | 31.25.0.136 | Modrinth (lo baja el script); ver recetas y tratos con R / U |
+| MezzConfig | 0.7.6 | Modrinth (lo baja el script); lo pide JEI |
+| Crawl on Demand | 1.3.6 | Modrinth (lo baja el script); tumbarse con **Alt izquierdo** (se cambia en Controles) |
+| Strike Arsenal (opcional) | 3.3.1 | CurseForge, **a mano** (licencia All Rights Reserved: no se redistribuye) |
+
+## Actualizar
+
+Vuelve a ejecutar el instalador (`.bat` o `.sh`): reemplaza los jars de Trapicheo y deja el resto.
+Usa su propia carpeta (`%APPDATA%\.minecraft-trapicheo` en Windows, `~/.minecraft-trapicheo` en Linux):
+no toca tus mundos ni mods de siempre.
+
+## Instalación manual (solo si falla el instalador)
+
+Instancia Minecraft 26.3 con Fabric Loader 0.20.1 y, en su carpeta `mods`, el contenido de `mods/` más los
+mods de la tabla (enlaces abajo). Los scripts antiguos con git (`instalar.ps1`, `actualizar.ps1`) siguen ahí.
+
+## Notas
+
+- Los tenderos, las ciudades y demás solo aparecen en chunks **nuevos**: crea un mundo nuevo.
+- Servidor dedicado: mismos jars en su `mods/` (sin probar todavía).
+- Instalador sin probar en un Windows real: si falla, dímelo con el mensaje de error.
+
+## Si el instalador falla: descarga a mano
+
+Copia estos jars a la carpeta `mods` de tu juego (launcher oficial: `.minecraft-trapicheo/mods`, o la instancia de Prism) y usa Fabric Loader 0.20.1 para Minecraft 26.3.
+
+| Mod | Enlace |
+|---|---|
+| Trapicheo y Trapicheo City | https://github.com/rcalvor05/trapicheo-modpack/tree/main/mods |
+| Fabric API 0.169.0+26.3 | https://modrinth.com/mod/fabric-api/versions |
+| TerraBlender 26.3.0.0.9 | https://modrinth.com/mod/terrablender/versions |
+| JEI 31.25.0.136 (opcional) | https://modrinth.com/mod/jei/versions |
+| MezzConfig 0.7.6 (lo pide JEI) | https://modrinth.com/mod/mezzconfig/versions |
+| Crawl on Demand 1.3.6 (opcional, tumbarse con Alt izq.) | https://modrinth.com/mod/crawl-on-demand/versions |
+| Strike Arsenal 3.3.1 (opcional) | https://www.curseforge.com/projects/1716077 |
+| Fabric Loader 0.20.1 | https://fabricmc.net/use/installer/ |
+
+Elige la versión que diga 26.3 y Fabric en cada página de Modrinth.
