@@ -83,7 +83,17 @@ if [ -n "$STRIKE" ]; then
   [ -f "$STRIKE" ] || { echo "No existe $STRIKE" >&2; exit 1; }
   cp "$STRIKE" "$MODS"/; echo "Strike Arsenal copiado."
 else
-  echo "Aviso: sin Strike Arsenal. Descarga el 3.3.1 (Fabric 26.3) de CurseForge y copia el jar a $MODS"
+  # Strike Arsenal (licencia propia, no se redistribuye): se baja de CurseForge a este equipo
+  if ls "$MODS"/strike-arsenal*.jar >/dev/null 2>&1; then echo "Strike Arsenal ya estaba."
+  else
+    echo "Descargando Strike Arsenal 3.3.1 de CurseForge..."
+    if curl -fsSL -A "Mozilla/5.0" -o "$WORK/strike.jar" "https://www.curseforge.com/api/v1/mods/1716077/files/9702426/download" \
+       && [ "$(head -c 2 "$WORK/strike.jar")" = "PK" ] && [ "$(stat -c %s "$WORK/strike.jar")" -gt 1000000 ]; then
+      cp "$WORK/strike.jar" "$MODS/strike-arsenal-3.3.1-fabric-26.3.jar"; echo "Strike Arsenal instalado."
+    else
+      echo "Aviso: no pude bajar Strike Arsenal. Descarga el 3.3.1 (Fabric 26.3) de https://www.curseforge.com/projects/1716077 y copia el jar a $MODS"
+    fi
+  fi
 fi
 
 if [ "$MODE" = prism ]; then

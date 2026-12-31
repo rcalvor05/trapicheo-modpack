@@ -53,7 +53,20 @@ foreach ($d in @((Split-Path -Parent $env:TRAP_BAT), (Join-Path $env:USERPROFILE
     $strike += Get-ChildItem $d -Filter "strikearsenal*.jar" -ErrorAction SilentlyContinue
 }
 if ($strike.Count -gt 0) { Copy-Item $strike[0].FullName $mods -Force; Write-Host "Strike Arsenal copiado: $($strike[0].Name)" }
-else { Write-Host "Aviso: sin Strike Arsenal (CurseForge, 3.3.1 para Fabric 26.3). Si lo bajas, deja el jar en Descargas y vuelve a ejecutar esto." }
+elseif (Get-ChildItem $mods -Filter "strike*arsenal*.jar" -ErrorAction SilentlyContinue) { Write-Host "Strike Arsenal ya estaba." }
+else {
+    # licencia propia, no se redistribuye: se baja de CurseForge a este equipo
+    try {
+        Write-Host "Descargando Strike Arsenal 3.3.1 de CurseForge..."
+        $sj = Join-Path $tmp "strike.jar"
+        Invoke-WebRequest -Uri "https://www.curseforge.com/api/v1/mods/1716077/files/9702426/download" -OutFile $sj -UserAgent "Mozilla/5.0" -UseBasicParsing
+        if ((Get-Item $sj).Length -lt 1000000) { throw "descarga incompleta" }
+        Copy-Item $sj (Join-Path $mods "strike-arsenal-3.3.1-fabric-26.3.jar") -Force
+        Write-Host "Strike Arsenal instalado."
+    } catch {
+        Write-Host "Aviso: no pude bajar Strike Arsenal ($($_.Exception.Message)). Descargalo de https://www.curseforge.com/projects/1716077 (3.3.1, Fabric 26.3) y copia el jar a $mods"
+    }
+}
 
 # 3) Fabric Loader: se escribe la version en el launcher (sin Java, sin instalador)
 $profileId = "fabric-loader-$LoaderVersion-$McVersion"
