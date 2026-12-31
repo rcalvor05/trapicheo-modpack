@@ -53,6 +53,7 @@ fi
 MODS="$GAME/mods"; mkdir -p "$MODS"
 
 UA="trapicheo-modpack-installer"
+ICON_B64="iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAD/UExURQAAABwrIhwsIx0tIx0uIx0vJB4wJB4xJB4yJRIYDB8zJR80Jh81JtzvyBceD1R/NB82JiA3JyA4J9h4Kj9fJzRSJC9EHyA5JyE6KCE7KEZvLTtiKCE8KSI9KSI+KSk3GyI/KiJAKiNBKyNCKyNDKyRELJdUHTRTIiRFLCRGLCVHLSVILSVJLiVKLiZLLiZMLyZNLydOLydPMEo0ICdQMChRMdi4iMCaaIpqQChSMShTMShUMilVMrBKOilWMilXMypYMypZNCpaNCtbNG+aOitcNStdNcXXsCteNSxfNixgNixhNy1iNy1jNy1kOC5lOC5mOC5nOS5oOS9pOi9qOo3RfPUAAAABdFJOUwBA5thmAAAAB3RJTUUH6gwfEgId+BNByQAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyNi0xMi0yNVQxOTozMTo1NCswMDowMBHOgMIAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjYtMTItMjVUMTk6MzE6NTQrMDA6MDBgkzh+AAAAKHRFWHRkYXRlOnRpbWVzdGFtcAAyMDI2LTEyLTMxVDE4OjAyOjI5KzAwOjAwoEDyOwAAAlBJREFUWMOll9eS00AQRS8ZA14TLAM2YKJNTgIs4pKXnP//W7hSr6Tu0Vhql86Dana676maVnAtsKcPAPb2A9jXD2B/T3CgJzjYExzqCQ5vwGAwaOzhyAZQ0NjD0Q2goLGHY90Mh8OtgtFoxCs1qojj3TQFqogT3TQFqoiTcbYUpwrG43GSJJPJhALViNNx2gWqEWfitAtUI87GYW46nTI0m814dF7p4A7TthHn4rQIbCPOx2kR2EZcCJFz6yiZz+cUyABsOy6GdApsOy6FdApsOy4bqptWRXnrZAB0cE2BTeCKwSOwCVw1eAQ2gWs18rpMC2TBxGKx4DyWyyUXnIE4VAjXa/wCFcKNGr9AhXCzhhW5e7yKQNbVm8QFd9imQrhV4xeoEG7X+AUqhDsGGQO7+BmT28hzy42tFhyGSuCuwSlQCdwzOAUqgfsG+QzIA0iokZwsCJ9HzkAl8MDgFKgEHhrWC9KAMoFHhmoGcnqBmiQJBWUCjw1tgidkVZBlaVom8NTgF5QJPDNwQNUzKG/PfJdcsFrVgjKB5wa/oEzghWGdIB/bS0X+tyTwKoQOCqobKF+ymEDasR2yRiAHyMPlIaQdr0PcAmnHmwgDBR286hGWAunF2wg+gfTiXYS44L0iF0gvPriICaSCjy5EsLOjBVLBJxcxgVTw2YU+Qq7JBVLBFxcxgVTw1UVsiFLBNxcxgVTw3UXsQZIKfriICaSCny6sIMtygVTwy0VMIBX8dpGmWUCaSgV/XMQERYH/ff/1Ef6w7G4j55+HUFBsMvwfQhNKlUqOdsUAAAAASUVORK5CYII="
 modrinth() { # proyecto version
   python3 -I - "$1" "$2" "$MC" "$MODS" "$UA" <<'PY'
 import sys, json, urllib.request, urllib.parse, hashlib, os
@@ -98,11 +99,12 @@ fi
 
 if [ "$MODE" = prism ]; then
   INST="$PRISM/instances/Trapicheo"
+  mkdir -p "$PRISM/icons"; echo "$ICON_B64" | base64 -d > "$PRISM/icons/trapicheo.png"
   cat > "$INST/instance.cfg" <<CFG
 [General]
 InstanceType=OneSix
 name=Trapicheo
-iconKey=default
+iconKey=trapicheo
 AutomaticJava=true
 OverrideMemory=true
 MaxMemAlloc=6144
@@ -124,12 +126,12 @@ else
   mkdir -p "$MCDIR"
   [ -f "$LP" ] || echo '{"profiles":{},"version":3}' > "$LP"
   cp "$LP" "$LP.bak-trapicheo"
-  python3 -I - "$LP" "$PID" "$GAME" <<'PY'
+  python3 -I - "$LP" "$PID" "$GAME" "$ICON_B64" <<'PY'
 import sys, json, datetime
-lp, pid, game = sys.argv[1:4]
+lp, pid, game, icon = sys.argv[1:5]
 d = json.load(open(lp)); now = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%S.000Z")
 d.setdefault("profiles", {})["trapicheo"] = {"name": "Trapicheo", "type": "custom", "created": now, "lastUsed": now,
-    "lastVersionId": pid, "gameDir": game, "javaArgs": "-Xmx6G -Xms2G"}
+    "lastVersionId": pid, "gameDir": game, "javaArgs": "-Xmx6G -Xms2G", "icon": "data:image/png;base64," + icon}
 json.dump(d, open(lp, "w"), indent=2)
 PY
   echo; echo "Listo. Abre el launcher oficial, elige el perfil 'Trapicheo' y juega."

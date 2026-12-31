@@ -80,7 +80,7 @@ Copy-Item $lp "$lp.bak-trapicheo" -Force
 $json = Get-Content $lp -Raw | ConvertFrom-Json
 $now = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.000Z")
 $prof = [pscustomobject]@{ name = "Trapicheo"; type = "custom"; created = $now; lastUsed = $now
-    lastVersionId = $profileId; gameDir = $GameDir; javaArgs = "-Xmx6G -Xms2G" }
+    lastVersionId = $profileId; gameDir = $GameDir; javaArgs = "-Xmx6G -Xms2G"; icon = "data:image/png;base64,@@ICON@@" }
 if ($json.profiles.PSObject.Properties.Name -contains "trapicheo") { $json.profiles.trapicheo = $prof }
 else { $json.profiles | Add-Member -NotePropertyName "trapicheo" -NotePropertyValue $prof }
 [IO.File]::WriteAllText($lp, ($json | ConvertTo-Json -Depth 20), (New-Object Text.UTF8Encoding($false)))
@@ -108,7 +108,8 @@ def main():
                 continue
             z.write(j, j.name)
     payload = base64.b64encode(buf.getvalue()).decode()
-    ps = PS.strip("\n")
+    icon = base64.b64encode((root / "assets" / "icono.png").read_bytes()).decode()
+    ps = PS.strip("\n").replace("@@ICON@@", icon)
     text = HEADER.replace("\n", "\r\n") + "#PS1BEGIN\r\n" + ps.replace("\n", "\r\n") + "\r\n#PAYLOAD\r\n" + payload + "\r\n"
     text.encode("ascii")  # falla si se cuela un caracter raro
     out = root / "Instalar-Trapicheo.bat"
