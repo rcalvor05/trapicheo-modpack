@@ -1,9 +1,10 @@
 # Instalar (lo fácil)
 
-- **Windows:** descarga **[`Instalar-Trapicheo.bat`](https://github.com/rcalvor05/trapicheo-modpack/raw/main/Instalar-Trapicheo.bat)** (clic en el enlace), doble clic, y espera. Crea el perfil "Trapicheo" en el launcher oficial. No hace falta git ni Java ni bajar nada más.
-- **Linux:** descarga **[`trapicheo-instalador-linux.sh`](https://github.com/rcalvor05/trapicheo-modpack/raw/main/trapicheo-instalador-linux.sh)**, `chmod +x` y ejecútalo. Sirve para **Prism Launcher** y para el **launcher oficial de Minecraft**: si tienes los dos te pregunta; también `--prism` o `--oficial`.
+- **Windows:** descarga **[`Instalar-Trapicheo.bat`](https://github.com/rcalvor05/trapicheo-modpack/releases/download/instalador/Instalar-Trapicheo.bat)** (clic en el enlace), doble clic, y espera. Crea el perfil "Trapicheo" en el launcher oficial. No hace falta git ni Java ni bajar nada más.
+- **Linux:** descarga **[`trapicheo-instalador-linux.sh`](https://github.com/rcalvor05/trapicheo-modpack/releases/download/instalador/trapicheo-instalador-linux.sh)**, `chmod +x` y ejecútalo. Sirve para **Prism Launcher** y para el **launcher oficial de Minecraft**: si tienes los dos te pregunta; también `--prism` o `--oficial`.
 - Strike Arsenal (opcional, licencia propia): déjalo en Descargas o junto al instalador y se copia solo.
 - Para regenerar los instaladores tras cambiar los jars de `mods/`: `python3 tools/crear-instalador-windows.py` y `tools/crear-instalador-linux.sh`.
+  Después súbelos a la release: `gh release upload instalador Instalar-Trapicheo.bat trapicheo-instalador-linux.sh --clobber`.
 
 # Trapicheo modpack
 
