@@ -31,7 +31,7 @@ no toca tus mundos ni mods de siempre.
 ## Instalación manual (solo si falla el instalador)
 
 Instancia Minecraft 26.3 con Fabric Loader 0.20.1 y, en su carpeta `mods`, el contenido de `mods/` más los
-mods de la tabla (enlaces abajo). Los scripts antiguos con git (`instalar.ps1`, `actualizar.ps1`) siguen ahí.
+mods de la tabla (enlaces abajo).
 
 ## Notas
 
