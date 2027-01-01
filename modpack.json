@@ -32,11 +32,11 @@
   "propios": [
     {
       "archivo": "trapicheo-0.4.4.jar",
-      "sha256": "092415104cf00d5093a0c827cfe0956caaa70ebb60a48c37fecfffad8f799ace"
+      "sha256": "b7b611c909c711df16fa153496439fd4304729ee7fdaa8690c6c7564c0d8dd6f"
     },
     {
       "archivo": "trapicheo-city-0.1.0.jar",
-      "sha256": "8f42f69e06c8f1885904b9c3bb36805bdcb7db46670fa10ff4c299e9eaf66dba"
+      "sha256": "350c6632e2d977735996aff0bba8b64565ed811568c096341671e286519c88a5"
     }
   ]
 }
