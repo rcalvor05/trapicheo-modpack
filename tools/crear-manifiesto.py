@@ -15,6 +15,8 @@ base = {
         {"proyecto": "jei", "version": "31.25.0.136"},
         {"proyecto": "mezzconfig", "version": "0.7.6"},
         {"proyecto": "crawl-on-demand", "version": "26.2-26.x-1.3.6+fabric"},
+        {"proyecto": "sodium", "version": "mc26.3-0.9.4-fabric"},
+        {"proyecto": "distanthorizons", "version": "3.5.0-26.3"},
     ],
     "strike": {"url": "https://www.curseforge.com/api/v1/mods/1716077/files/9702426/download",
                "archivo": "strike-arsenal-3.3.1-fabric-26.3.jar"},

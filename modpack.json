@@ -23,6 +23,14 @@
     {
       "proyecto": "crawl-on-demand",
       "version": "26.2-26.x-1.3.6+fabric"
+    },
+    {
+      "proyecto": "sodium",
+      "version": "mc26.3-0.9.4-fabric"
+    },
+    {
+      "proyecto": "distanthorizons",
+      "version": "3.5.0-26.3"
     }
   ],
   "strike": {
@@ -31,8 +39,12 @@
   },
   "propios": [
     {
+      "archivo": "nukecraft-fabric-26.3-2.0.0.jar",
+      "sha256": "5a08dc4480ab99106bbad1085f3daf792d77b7eb85ec3f2d8f7464c082a9abf5"
+    },
+    {
       "archivo": "trapicheo-0.4.4.jar",
-      "sha256": "b7b611c909c711df16fa153496439fd4304729ee7fdaa8690c6c7564c0d8dd6f"
+      "sha256": "19293d150ce86f1fe68add82e3bbb0aa9b91ae4db62f96c972d6704cb1de0d5e"
     },
     {
       "archivo": "trapicheo-city-0.1.0.jar",
