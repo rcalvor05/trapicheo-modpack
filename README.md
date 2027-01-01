@@ -13,7 +13,7 @@ Minecraft Java **26.3**, Fabric Loader 0.20.1, Java 25 (lo trae el launcher ofic
 
 | Mod | Versión | De dónde |
 |---|---|---|
-| Trapicheo | 0.4.2 (build de pruebas) | este repo, `mods/` |
+| Trapicheo | 0.4.3 | este repo, `mods/` |
 | Trapicheo City | 0.1.0 (build de pruebas) | este repo, `mods/` |
 | Fabric API | 0.169.0+26.3 | Modrinth (lo baja el script) |
 | TerraBlender | 26.3.0.0.9 | Modrinth (lo baja el script) |
