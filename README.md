@@ -3,8 +3,8 @@
 - **Windows:** descarga **[`Instalar-Trapicheo.bat`](https://github.com/rcalvor05/trapicheo-modpack/releases/download/instalador/Instalar-Trapicheo.bat)** (clic en el enlace), doble clic, y espera. Crea el perfil "Trapicheo" en el launcher oficial. No hace falta git ni Java ni bajar nada más.
 - **Linux:** descarga **[`trapicheo-instalador-linux.sh`](https://github.com/rcalvor05/trapicheo-modpack/releases/download/instalador/trapicheo-instalador-linux.sh)**, `chmod +x` y ejecútalo. Sirve para **Prism Launcher** y para el **launcher oficial de Minecraft**: si tienes los dos te pregunta; también `--prism` o `--oficial`.
 - Strike Arsenal (armas): el instalador lo descarga solo de CurseForge a tu equipo (no está en este repo por su licencia). Si falla, el aviso te dice dónde bajarlo.
-- Para regenerar los instaladores tras cambiar los jars de `mods/`: `python3 tools/crear-instalador-windows.py` y `tools/crear-instalador-linux.sh`.
-  Después súbelos a la release: `gh release upload instalador Instalar-Trapicheo.bat trapicheo-instalador-linux.sh --clobber`.
+- **Se instala una sola vez y se actualiza solo:** los dos archivos son lanzadores pequeños. Cada vez que los ejecutas bajan la **última versión** del modpack (`modpack.json` de este repo: jars de Trapicheo, dependencias y Strike). No hace falta bajar un instalador nuevo por versión: vuelve a ejecutar el que ya tienes.
+- Publicar una versión nueva (mantenedor): copia los jars a `mods/`, `python3 -I tools/crear-manifiesto.py`, commit y push. Los instaladores no cambian. Solo si se tocara su código: `python3 -I tools/crear-instalador-windows.py` y `gh release upload instalador Instalar-Trapicheo.bat trapicheo-instalador-linux.sh --clobber`.
 
 # Trapicheo modpack
 
@@ -24,7 +24,7 @@ Minecraft Java **26.3**, Fabric Loader 0.20.1, Java 25 (lo trae el launcher ofic
 
 ## Actualizar
 
-Vuelve a ejecutar el instalador (`.bat` o `.sh`): reemplaza los jars de Trapicheo y deja el resto.
+Vuelve a ejecutar el `.bat` o el `.sh` que ya tienes (no hace falta descargarlo otra vez): baja la última versión, reemplaza los jars de Trapicheo y deja el resto.
 Usa su propia carpeta (`%APPDATA%\.minecraft-trapicheo` en Windows, `~/.minecraft-trapicheo` en Linux):
 no toca tus mundos ni mods de siempre.
 

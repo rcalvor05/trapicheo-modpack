@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "minecraft": "26.3",
+  "loader": "0.20.1",
+  "memoria": "6G",
+  "modrinth": [
+    {
+      "proyecto": "fabric-api",
+      "version": "0.169.0+26.3"
+    },
+    {
+      "proyecto": "terrablender",
+      "version": "26.3.0.0.9"
+    },
+    {
+      "proyecto": "jei",
+      "version": "31.25.0.136"
+    },
+    {
+      "proyecto": "mezzconfig",
+      "version": "0.7.6"
+    },
+    {
+      "proyecto": "crawl-on-demand",
+      "version": "26.2-26.x-1.3.6+fabric"
+    }
+  ],
+  "strike": {
+    "url": "https://www.curseforge.com/api/v1/mods/1716077/files/9702426/download",
+    "archivo": "strike-arsenal-3.3.1-fabric-26.3.jar"
+  },
+  "propios": [
+    {
+      "archivo": "trapicheo-0.4.2.jar",
+      "sha256": "df86905ab0afe5b522a11d841400c07805b71f443a685c6456ef0a454a1b5c35"
+    },
+    {
+      "archivo": "trapicheo-city-0.1.0.jar",
+      "sha256": "fe78d32ce3e7d022b7c58b6dfbc70256830a1109c349f473109232215ef807c8"
+    }
+  ]
+}
