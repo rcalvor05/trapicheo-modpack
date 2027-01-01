@@ -31,8 +31,8 @@
   },
   "propios": [
     {
-      "archivo": "trapicheo-0.4.3.jar",
-      "sha256": "1366bc5b0c0509fefe8268ab16e8117b92954914bb49809ec57d535c526727a4"
+      "archivo": "trapicheo-0.4.4.jar",
+      "sha256": "61f28a5072756da8b88a69c1b36e667502536ff5f653a55021d05ca627bb3792"
     },
     {
       "archivo": "trapicheo-city-0.1.0.jar",
